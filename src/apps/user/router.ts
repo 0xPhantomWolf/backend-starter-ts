@@ -1,21 +1,20 @@
 /* *******************************************************
  * NODEJS PROJECT © 2024 - ITOPIATECH.COM.TR *
  ******************************************************* */
-'use strict';
 
 import { Router } from 'express';
-import UserController from './controllers';
+import { user } from './controllers';
 
 /* -------------------------------------------------- */
 
 const router = Router();
 
 // CRUD Routes
-router.get('/', UserController.listMiddlewares, UserController.list);
-router.post('/', UserController.createMiddlewares, UserController.create);
-router.get('/:id', UserController.readMiddlewares, UserController.read);
-router.put('/:id', UserController.updateMiddlewares, UserController.update);
-router.delete('/:id', UserController.deleteMiddlewares, UserController.delete);
+router.get('/', user.listMiddlewares, user.list);
+router.post('/', user.createMiddlewares, user.create);
+router.get('/:id', user.readMiddlewares, user.read);
+router.put('/:id', user.updateMiddlewares, user.update);
+router.delete('/:id', user.deleteUserMiddlewares, user.deleteUser);
 
 /* -------------------------------------------------- */
 export default router;
